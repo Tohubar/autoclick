@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AutoClick — Settings</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body { font-family: 'Inter', -apple-system, sans-serif; max-width: 620px; margin: 0 auto; padding: 40px 20px; background: #fafbfc; color: #212529; }
+    h1 { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.3px; }
+    .subtitle { color: #868e96; margin-bottom: 32px; font-size: 14px; }
+    .section { margin-bottom: 28px; }
+    .section h2 { font-size: 14px; font-weight: 600; margin-bottom: 14px; border-bottom: 1px solid #e9ecef; padding-bottom: 8px; color: #495057; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 5px; }
+    input, select, textarea { width: 100%; padding: 9px 12px; border: 1px solid #dee2e6; border-radius: 8px; font-size: 13px; box-sizing: border-box; font-family: inherit; background: white; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #4263eb; box-shadow: 0 0 0 2px rgba(66,99,235,0.1); }
+    input[type="password"] { font-family: 'Consolas', monospace; }
+    .hint { font-size: 11px; color: #868e96; margin-top: 3px; }
+    .btn { padding: 9px 20px; border-radius: 8px; border: none; cursor: pointer; font-size: 13px; font-weight: 600; font-family: inherit; }
+    .btn-primary { background: #4263eb; color: white; }
+    .btn-primary:hover { background: #3b5bdb; }
+    .btn-secondary { background: #e9ecef; color: #495057; }
+    .saved { color: #37b24d; font-size: 13px; display: none; font-weight: 500; }
+    .danger-zone { border: 1px solid #ffc9c9; border-radius: 8px; padding: 16px; background: #fff5f5; }
+    .provider-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  </style>
+</head>
+<body>
+  <h1>⚡ AutoClick Settings</h1>
+  <p class="subtitle">Configure your AI browser automation agent</p>
+
+  <div class="section">
+    <h2>🔑 API Keys</h2>
+    <div class="provider-grid">
+      <div class="form-group">
+        <label>OpenRouter API Key</label>
+        <input type="password" id="openrouter-key" placeholder="sk-or-..." />
+        <p class="hint"><a href="https://openrouter.ai/keys" target="_blank">Get key →</a></p>
+      </div>
+      <div class="form-group">
+        <label>Anthropic API Key (optional)</label>
+        <input type="password" id="anthropic-key" placeholder="sk-ant-..." />
+      </div>
+      <div class="form-group">
+        <label>OpenAI API Key (optional)</label>
+        <input type="password" id="openai-key" placeholder="sk-..." />
+      </div>
+      <div class="form-group">
+        <label>Google AI Key (optional)</label>
+        <input type="password" id="google-key" placeholder="AIza..." />
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🤖 Agent Behavior</h2>
+    <div class="form-group">
+      <label>Max Steps per Task</label>
+      <input type="number" id="max-steps" value="30" min="5" max="100" />
+      <p class="hint">Safety limit — how many tool calls before stopping</p>
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" id="confirm-destructive" checked /> Ask confirmation before destructive actions</label>
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" id="show-tool-log" checked /> Show tool execution log</label>
+    </div>
+    <div class="form-group">
+      <label><input type="checkbox" id="screenshot-on-error" checked /> Auto-screenshot on errors</label>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>💬 Custom Instructions</h2>
+    <div class="form-group">
+      <textarea id="custom-prompt" rows="3" placeholder="E.g. 'Always respond in Bengali' or 'My email is user@example.com'"></textarea>
+      <p class="hint">Appended to the agent's system prompt</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>🎨 Appearance</h2>
+    <div class="form-group">
+      <label>Theme</label>
+      <select id="theme">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </div>
+  </div>
+
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:28px;">
+    <button class="btn btn-primary" id="save-btn">Save Settings</button>
+    <span class="saved" id="saved-msg">✅ Saved!</span>
+  </div>
+
+  <div class="section danger-zone">
+    <h2 style="color:#f03e3e;">⚠️ Danger Zone</h2>
+    <p style="font-size:13px;margin-bottom:10px;">Clear all conversation history and macros.</p>
+    <button class="btn btn-secondary" id="clear-all-btn">Clear All Data</button>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
